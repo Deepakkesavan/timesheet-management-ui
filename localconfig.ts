@@ -1,0 +1,4 @@
+export const jwtAccessToken = {
+  accessToken:
+    "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJHYW50YVNhaVNpcnJpaXNoYUFTQGNsYXJpdW0udGVjaCIsImVtcElkIjoxMjA2LCJkZXNpZ25hdGlvbiI6IlRyYWluZWUgU29mdHdhcmUgRW5naW5lZXIiLCJpYXQiOjE3NjY3MjgwNzcsImV4cCI6MTc2NjczMTY3N30.agMfJaTZd6LxDXzsy2-EZ9dKnK1MIvkTeyWbPWLtYhA",
+};

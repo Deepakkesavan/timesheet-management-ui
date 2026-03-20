@@ -1,0 +1,123 @@
+/* Tailwind v4 - Import only utilities and theme, NO preflight to prevent CSS bleeding */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+/* Scope DaisyUI themes to this app's container only */
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+/* App-specific CSS custom properties - scoped to container */
+#tms-root {
+  /* DaisyUI Overrides - Mapped directly to host variables */
+  --color-primary: var(--primary);
+  --color-primary-content: var(--primary-content);
+  --color-base-100: var(--bg-surface);
+  --color-base-content: var(--text-primary);
+  --color-base-200: var(--bg-page);
+  --color-base-300: var(--border-subtle);
+
+  /* Host-provided background and text */
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100%;
+
+  button {
+    border: 0;
+  }
+
+  /* Force opaque background for sticky elements to fix overlapping on scroll */
+  th.sticky,
+  td.sticky {
+    z-index: 20;
+  }
+
+  th.sticky::before,
+  td.sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--bg-surface, var(--color-white));
+  }
+}
+
+/* Internal state utility classes - using translucent host tokens */
+#tms-root {
+  .bg-weekend {
+    background-color: rgba(2, 132, 199, 0.08);
+  }
+  .border-weekend {
+    border-color: rgba(2, 132, 199, 0.4);
+  }
+
+  .bg-holiday {
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  .border-holiday {
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+
+  .bg-leave {
+    background-color: rgba(220, 38, 38, 0.08);
+  }
+  .border-leave {
+    border-color: rgba(220, 38, 38, 0.4);
+  }
+
+  .bg-wfh {
+    background-color: rgba(168, 85, 247, 0.08);
+  }
+  .border-wfh {
+    border-color: rgba(168, 85, 247, 0.4);
+  }
+
+  .bg-cumulative {
+    background-color: rgba(34, 197, 94, 0.12);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #tms-root {
+    .bg-weekend {
+      background-color: rgba(79, 70, 229, 0.15);
+    }
+
+    .bg-holiday {
+      background-color: rgba(245, 158, 11, 0.15);
+    }
+
+    .bg-leave {
+      background-color: rgba(248, 113, 113, 0.15);
+    }
+
+    .bg-wfh {
+      background-color: rgba(168, 85, 247, 0.12);
+    }
+
+    .bg-cumulative {
+      background-color: rgba(52, 211, 153, 0.2);
+    }
+  }
+}
+
+/* NOTE: Using selective imports above to prevent CSS resets from bleeding */
+
+@import "../node_modules/ngce-icon/src/assets/ngce-icons/css/ngce-icon.css";
+
+/* Animation - SCOPED with app-specific keyframe name */
+@keyframes tms-popupShow {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+#tms-root .animate-popupShow {
+  animation: tms-popupShow 0.3s ease-out;
+}
